@@ -1,0 +1,24 @@
+databases:
+  - name: salary-tog-db
+    plan: free
+
+services:
+  - type: web
+    name: salary-tog
+    env: python
+    plan: free
+    autoDeploy: true
+    # branch: main  # uncomment if you want to pin a branch
+
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn -b 0.0.0.0:$PORT app:app
+
+    healthCheckPath: /login
+
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: salary-tog-db
+          property: connectionString
