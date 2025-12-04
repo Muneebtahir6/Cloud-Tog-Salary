@@ -48,7 +48,7 @@ if db_url and db_url.startswith("postgres://"):
 
 # Local fallback if DATABASE_URL isn’t set (adjust to your local PG)
 if not db_url:
-    db_url = "postgresql+psycopg2://postgres:postgres@localhost:5432/payroll_db"
+    db_url = "postgresql+psycopg2://postgres:Together328@localhost:5432/payroll_db"
 
 app.config["SQLALCHEMY_DATABASE_URI"] = db_url
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
@@ -3178,4 +3178,5 @@ def too_large(e):
 
 # ----- Run
 if __name__ == "__main__":
+
     app.run(debug=True)
